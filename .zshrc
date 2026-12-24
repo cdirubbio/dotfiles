@@ -1,9 +1,11 @@
+# Homebrew (Apple Silicon or Intel); must come first so the tools below are found
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    [ -x "$brew_bin" ] && eval "$("$brew_bin" shellenv)" && break
+done
+unset brew_bin
+
 autoload -Uz compinit
 compinit
-
-
-alias makecni='IMAGE=774305584254.dkr.ecr.us-east-1.amazonaws.com/amazon/amazon-k8s-cni make multi-arch-cni-build-push'
-alias grep='grep --color=auto'
 
 kenter() {
     if [ -z "$1" ]; then
@@ -12,6 +14,15 @@ kenter() {
     fi
     kubectl debug node/$1 --image=public.ecr.aws/amazonlinux/amazonlinux:2023 --profile=sysadmin -it
 }
+
+function yy() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+	command rm -f -- "$tmp"
+}
+
 
 # Kubernetes Aliases
 alias k='kubectl'
@@ -61,42 +72,20 @@ alias kgpwatch='kubectl get pods -w'
 alias ksys='kubectl --namespace kube-system'
 alias kgsys='kubectl get --namespace kube-system'
 
-# EKS Specific
-alias eksctl='eksctl'
-alias eksc='eksctl create'
-alias eksd='eksctl delete'
-alias eksg='eksctl get'
-alias ekscc='eksctl create cluster'
-alias eksdc='eksctl delete cluster'
-alias eksgc='eksctl get cluster'
-
-# Docker Aliases
-alias d='docker'
-alias dc='docker-compose'
-alias di='docker images'
-alias dps='docker ps'
-alias dpsa='docker ps -a'
-alias drm='docker rm'
-alias drmi='docker rmi'
-alias dex='docker exec -it'
-alias dl='docker logs'
-alias dlf='docker logs -f'
-alias dstop='docker stop'
-alias dstart='docker start'
-
-# AWS ECR Specific
-alias ecr-login='aws ecr get-login-password --region $(aws configure get region) | docker login --username AWS --password-stdin $(aws sts get-caller-identity --query Account --output text).dkr.ecr.$(aws configure get region).amazonaws.com'
-alias ecr-ls='aws ecr describe-repositories'
-alias ecr-images='aws ecr describe-images --repository-name'
 
 # Useful Functions
 export AWS_DEFAULT_REGION='us-east-1'
 export AWS_REGION='us-east-1'
 
+eval "$(zoxide init zsh)"
 
-source <(kubectl completion zsh)  # set up autocomplete in zsh into the current shell
 eval "$(starship init zsh)"
+. <(flux completion zsh)
+alias python=python3
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 export PATH=$PATH:$(go env GOPATH)/bin
 export PATH="$HOME/.local/bin:$PATH"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
