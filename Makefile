@@ -4,8 +4,9 @@ DOTFILES := $(CURDIR)
 BIN_DIR  := $(HOME)/.local/bin
 PLUGINS  := $(wildcard kubectl-*)
 
-# A fresh Homebrew install is not on PATH yet, so cover both prefixes.
-export PATH := /opt/homebrew/bin:/usr/local/bin:$(HOME)/.krew/bin:$(PATH)
+# A fresh Homebrew install is not on PATH yet, so cover every default prefix
+# (Apple Silicon, Intel, Linux).
+export PATH := /opt/homebrew/bin:/usr/local/bin:/home/linuxbrew/.linuxbrew/bin:$(HOME)/.krew/bin:$(PATH)
 
 .DEFAULT_GOAL := help
 .PHONY: help setup brew packages krew plugins link

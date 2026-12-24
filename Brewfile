@@ -41,6 +41,8 @@ brew "moreutils"
 # Skipped if installed with opencode's own installer
 brew "opencode" unless File.exist?(File.expand_path("~/.opencode/bin/opencode"))
 
-# Apps
-cask "ghostty"
-cask "maccy"
+# Mac apps
+if OS.mac?
+  cask "ghostty"
+  cask "maccy"
+end

@@ -1,6 +1,16 @@
 # dotfiles
 
-My zsh config, kubectl plugins and CLI tools for macOS.
+My zsh config, kubectl plugins and CLI tools for macOS and Linux.
+
+```sh
+curl -fsSL https://config.dirubbio.com | bash
+```
+
+This clones the repo to `~/Documents/dotfiles` (override with `DOTFILES_DIR`) and runs `make setup`.
+
+On Linux it first installs the prerequisites with apt, dnf or pacman, and it skips the Mac apps. Run it as a normal user with sudo, since Homebrew refuses to run as root.
+
+To do it by hand:
 
 ```sh
 git clone https://github.com/cdirubbio/dotfiles.git

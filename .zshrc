@@ -1,5 +1,5 @@
-# Homebrew (Apple Silicon or Intel); must come first so the tools below are found
-for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+# Homebrew (Apple Silicon, Intel or Linux); must come first so the tools below are found
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
     [ -x "$brew_bin" ] && eval "$("$brew_bin" shellenv)" && break
 done
 unset brew_bin
