@@ -7,6 +7,10 @@ unset brew_bin
 autoload -Uz compinit
 compinit
 
+
+# No mo cluade
+alias claude='codex'
+
 kenter() {
     if [ -z "$1" ]; then
         echo "Usage: kenter <node-name>"
